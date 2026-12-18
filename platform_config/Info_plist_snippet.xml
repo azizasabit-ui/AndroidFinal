@@ -1,0 +1,21 @@
+<!-- ios/Runner/Info.plist
+     put these lines inside the main <dict>, before its closing </dict> -->
+<key>NSCameraUsageDescription</key>
+<string>Threadly uses the camera to take photos for your diary.</string>
+<key>NSPhotoLibraryUsageDescription</key>
+<string>Threadly lets you choose photos from your library for the diary.</string>
+<key>NSLocationWhenInUseUsageDescription</key>
+<string>Threadly uses your location to geotag diary photos.</string>
+
+<!-- Deep link (iOS) -->
+<key>FlutterDeepLinkingEnabled</key>
+<true/>
+<key>CFBundleURLTypes</key>
+<array>
+  <dict>
+    <key>CFBundleURLName</key>
+    <string>kz.narxoz.threadly</string>
+    <key>CFBundleURLSchemes</key>
+    <array><string>narxoz</string></array>
+  </dict>
+</array>

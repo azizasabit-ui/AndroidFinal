@@ -1,0 +1,18 @@
+<!-- android/app/src/main/AndroidManifest.xml
+     put these lines inside <manifest>, BEFORE <application> -->
+<uses-permission android:name="android.permission.CAMERA"/>
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+<uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+                 android:maxSdkVersion="32"/>
+<uses-feature android:name="android.hardware.camera" android:required="false"/>
+
+<!-- Deep link: put INSIDE the <activity> tag of MainActivity -->
+<meta-data android:name="flutter_deeplinking_enabled" android:value="true"/>
+<intent-filter>
+    <action android:name="android.intent.action.VIEW"/>
+    <category android:name="android.intent.category.DEFAULT"/>
+    <category android:name="android.intent.category.BROWSABLE"/>
+    <data android:scheme="narxoz" android:host="store"/>
+</intent-filter>
