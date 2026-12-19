@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
 import '../widgets/product_image.dart';
 
-/// LW9 - Screen 2: selected products, removal, total, Clear All.
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
 
@@ -45,7 +44,6 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // watch: the whole screen listens to the warehouse
     final cart = context.watch<CartProvider>();
     final items = cart.items;
 

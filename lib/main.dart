@@ -16,21 +16,15 @@ import 'storage/local_store.dart';
 import 'utils/deep_link.dart';
 
 Future<void> main() async {
-  // 1) The Flutter engine must be ready before we talk to the platform
-  //    (SharedPreferences uses a platform channel).
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 2) Read the disk BEFORE the first frame: the saved theme, cart and
-  //    favorites are already known when the UI is built (no flicker).
   final prefs = await SharedPreferences.getInstance();
   final store = LocalStore(prefs);
 
   runApp(
-    // BLoC objects live ABOVE MaterialApp: every route shares them.
     MultiBlocProvider(
       providers: [
         BlocProvider(
-          // restored from disk on start, saved after every change
           create: (_) => CartBloc(
             initial: store.loadCart(),
             onChanged: (state) => store.saveCart(state.items),
@@ -43,7 +37,6 @@ Future<void> main() async {
           Provider<LocalStore>.value(value: store),
           ChangeNotifierProvider(create: (_) => SettingsProvider(store)),
           ChangeNotifierProvider(create: (_) => FavoritesProvider(store)),
-          // facade: older Provider screens read the SAME cart as BLoC screens
           ChangeNotifierProvider(
               create: (context) => CartProvider(context.read<CartBloc>())),
         ],
@@ -90,7 +83,6 @@ class ThreadlyApp extends StatelessWidget {
       onGenerateRoute: (routeSettings) {
         final name = routeSettings.name;
 
-        // Named route: the product object is passed through `arguments`.
         if (name == '/detail' && routeSettings.arguments is Product) {
           final product = routeSettings.arguments as Product;
           return MaterialPageRoute(
@@ -99,7 +91,6 @@ class ThreadlyApp extends StatelessWidget {
           );
         }
 
-        // Deep link: narxoz://store/product/{id}  ->  /product/{id}
         final productId = parseProductDeepLink(name);
         if (productId != null) {
           return MaterialPageRoute(

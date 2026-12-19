@@ -6,12 +6,9 @@ import 'cart_state.dart';
 export 'cart_event.dart';
 export 'cart_state.dart';
 
-/// LW12: event-driven cart. UI -> add(Event) -> on<Event> handler -> emit(State).
 class CartBloc extends Bloc<CartEvent, CartState> {
   final void Function(CartState state)? _onChanged;
 
-  /// [initial]   : lines restored from disk on start
-  /// [onChanged] : called after EVERY new state (used to save the cart)
   CartBloc({
     List<CartLine> initial = const [],
     void Function(CartState state)? onChanged,
@@ -33,7 +30,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
 
   void _onAdd(AddProductEvent event, Emitter<CartState> emit) {
     final size = event.size ?? event.product.defaultSize;
-    final lines = [...state.items]; // copy: the old state stays untouched
+    final lines = [...state.items]; 
     final i = lines.indexWhere(
         (l) => l.product.id == event.product.id && l.size == size);
     if (i >= 0) {

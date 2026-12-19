@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import '../blocs/cart/cart_bloc.dart';
 import '../models/product.dart';
 
-/// One line in the cart (read-only copy for the Provider-based screens).
 class CartItem {
   final Product product;
   final String size;
@@ -15,17 +14,11 @@ class CartItem {
   double get subtotal => product.price * qty;
 }
 
-/// LW9 -> LW12 migration step.
-/// The single source of truth for the cart is now [CartBloc].
-/// This ChangeNotifier only ADAPTS it, so the older Provider screens
-/// (Quick Shop, product page, Cloud tab...) and the new BLoC screens
-/// always show exactly the same cart.
 class CartProvider extends ChangeNotifier {
   final CartBloc _bloc;
   late final StreamSubscription<CartState> _sub;
 
   CartProvider(this._bloc) {
-    // every new CartState -> tell the Provider widgets to rebuild
     _sub = _bloc.stream.listen((_) => notifyListeners());
   }
 
